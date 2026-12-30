@@ -7,7 +7,18 @@
 /* Validate if constant exists */
 
 /*=============== IMAGE GALLERY ===============*/
+function imgGallery() {
+    const mainImg = document.querySelector('.details__img'),
+       smallImg = document.querySelectorAll('.details__small-img');
 
+       smallImg.forEach((img) => {
+        img.addEventListener('click', function () {
+            mainImg.src = this.src;
+        });
+       });
+}
+
+imgGallery();
 /*=============== SWIPER CATEGORIES ===============*/
 
 var swiperCategories = new Swiper('.categories__container',{
@@ -68,22 +79,18 @@ tabs.forEach((tab) => {
 
         const target = document.querySelector(tab.dataset.target);
 
-        // সব Content থেকে active-tab সরানো
         tabContents.forEach((tabContent) => {
             tabContent.classList.remove('active-tab');
         });
 
-        // নির্বাচিত Content-এ active-tab যোগ
         if (target) {
             target.classList.add('active-tab');
         }
 
-        // সব Button থেকে active-tab সরানো
         tabs.forEach((tab) => {
             tab.classList.remove('active-tab');
         });
 
-        // নির্বাচিত Button-এ active-tab যোগ
         tab.classList.add('active-tab');
 
     });
