@@ -112,6 +112,11 @@ input{
   outline: none;
 }
 
+table {
+  width: 100%;
+  border-collapse: collapse; 
+}
+
 /*=============== REUSABLE CSS CLASSES ===============*/
 .container{
   max-width: 1320px;
@@ -149,12 +154,6 @@ input{
   font-size: var(--small-font-size);
 }
 
-.flex {
-  display: flex;
-  align-items: center;
-  column-gap: .5rem;
-}
-
 .new__price {
   color: var(--first-color);
   font-weight: var(--weight-600);
@@ -166,6 +165,20 @@ input{
   text-decoration: line-through;
 }
 
+.form {
+  row-gap: 1rem;
+}
+
+.form__group {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.textarea {
+  height: 200px;
+  padding-block: 1rem;
+  resize: none;
+}
 /*=============== HEADER & NAV ===============*/
 .header__top{
   background-color: var(--first-color-alt);
@@ -352,6 +365,14 @@ input{
   height: 40px;
   line-height: 36px;
 }
+
+
+.flex {
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
 /*=============== CATEGORIES ===============*/
 .categories {
   overflow: hidden;
@@ -1084,9 +1105,343 @@ column-gap: 1.5rem;
   border-top: 1px solid var(--border-color-alt);
   padding-top: 1rem;
 }
+
 /*=============== DETAILS INFO & REVIEWS ===============*/
+.details__tab.container > input {
+  display: none;
+}
+/* Tab Navigation */
+.detail__tabs {
+  display: flex;
+  align-items: center;
+  column-gap: 1.75rem;
+  margin-bottom: 3rem;
+}
+
+.detail__tab {
+  font-family: var(--second-font);
+  font-size: var(--large-font-size);
+  font-weight: var(--weight-600);
+  cursor: pointer;
+  color: var(--title-color);
+  transition: 0.3s;
+}
+/* Active Tab Color */
+#info-tab:checked ~ .detail__tabs label[for="info-tab"],
+#reviews-tab:checked ~ .detail__tabs label[for="reviews-tab"] {
+  color: var(--first-color);
+}
+/* Hide All Tab Contents */
+.details__tab-content {
+  display: none;
+}
+/* Show Additional Info */
+#info-tab:checked ~ .details__tabs-content #info {
+  display: block;
+}
+/* Show Reviews */
+#reviews-tab:checked ~ .details__tabs-content #reviews {
+  display: block;
+}
+/*=============== INFO TABLE ===============*/
+.info__table tr th,
+.info__table tr td {
+  border: 1px solid var(--border-color-alt);
+  padding: 0.625rem 1.25rem;
+}
+
+.info__table tr th {
+  font-weight: var(--weight-500);
+  text-align: left;
+}
+/*=============== REVIEWS ===============*/
+.reviews__container {
+  row-gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.review__single {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color-alt);
+}
+
+.review__img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+}
+
+.review__title {
+  font-size: var(--normal-font-size);
+  font-weight: var(--weight-600);
+}
+
+.review__rating {
+  color: hsl(42, 100%, 50%);
+  margin-bottom: 0.5rem;
+}
+
+.review__description {
+  margin-bottom: 0.5rem;
+}
+
+.review__date {
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+}
+/*=============== REVIEW FORM ===============*/
+.review__form {
+  margin-top: 3rem;
+}
+
+.review__form-title {
+  font-size: var(--large-font-size);
+  margin-bottom: 1rem;
+}
+
+.rate__product {
+  color: hsl(42, 100%, 50%);
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.form__group {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.form__btn {
+  margin-top: 1rem;
+}
 
 /*=============== CART ===============*/
+.table__container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 1000px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+}
+
+.table tr {
+  border-top: 1px solid var(--border-color-alt);
+}
+
+.table tr:last-child {
+  border-bottom: 1px solid var(--border-color-alt);
+}
+
+.table tr th,
+.table tr td {
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table tr th:nth-child(1),
+.table tr td:nth-child(1) {
+  width: 216px;
+}
+
+.table tr th:nth-child(2),
+.table tr td:nth-child(2) {
+  width: 400px;
+}
+
+.table tr th:nth-child(3),
+.table tr td:nth-child(3) {
+  width: 108px;
+}
+
+.table tr th:nth-child(4),
+.table tr td:nth-child(4) {
+  width: 220px;
+}
+
+.table tr th:nth-child(5),
+.table tr td:nth-child(5) {
+  width: 200px;
+}
+
+.table tr th:nth-child(6),
+.table tr td:nth-child(6) {
+  width: 152px;
+}
+
+.table__img {
+  width: 80px;
+  height: auto;
+}
+
+.table__title,
+.table__description,
+.table__price,
+.table__subtotal,
+.table__trash,
+.table__stock {
+  font-size: var(--small-font-size);
+}
+
+.table__title,
+.table__stock {
+  color: var(--first-color);
+}
+
+.table__description {
+  max-width: 250px;
+  margin-inline: auto;
+}
+
+.quantity {
+  width: 60px;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color-alt);
+  border-radius: 0.25rem;
+  text-align: center;
+}
+
+.table__trash {
+  color: var(--text-color-light);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.table__trash:hover {
+  color: var(--first-color);
+}
+
+/*=============== CART ACTIONS ===============*/
+
+.cart__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/*=============== DIVIDER ===============*/
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin-block: 3rem;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  border-top: 2px solid var(--border-color-alt);
+}
+
+.divider i {
+  color: var(--text-color-light);
+  background-color: var(--body-color);
+  font-size: 1.25rem;
+  padding-inline: 1.25rem;
+  position: relative;
+  z-index: 10;
+}
+
+/*=============== CART GROUP ===============*/
+
+.cart__group {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.cart__shipping .section__title,
+.cart__coupon .section__title,
+.cart__total .section__title {
+  font-size: var(--large-font-size);
+  margin-bottom: 1rem;
+}
+
+.cart__coupon {
+  margin-top: 3rem;
+}
+
+/*=============== COUPON FORM ===============*/
+
+.coupon__form {
+  width: 100%;
+}
+
+.coupon__group {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.coupon__group .form__input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 45px;
+  margin: 0;
+}
+
+.coupon__btn {
+  flex-shrink: 0;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/*=============== CART TOTAL ===============*/
+.cart__total {
+  border: 1px solid var(--border-color-alt);
+  border-radius: 0.25rem;
+  padding: 1.75rem;
+}
+
+.cart__total-table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+}
+
+.cart__total-table tr td {
+  border: 1px solid var(--border-color-alt);
+  padding: 0.75rem 0.5rem;
+  width: 50%;
+}
+
+.cart__total-title {
+  font-size: var(--small-font-size);
+}
+
+.cart__total-price {
+  color: var(--first-color);
+  font-weight: var(--weight-700);
+}
+
+.cart__total .btn {
+  display: inline-flex;
+}
 
 /*=============== CART OTHERS ===============*/
 
